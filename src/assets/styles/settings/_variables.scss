@@ -1,0 +1,20 @@
+
+@function generate-values-list($step, $steps) {
+  $map: ();
+  @for $i from 0 through $steps {
+    $map: map.merge(
+      $map,
+      (
+        $i: $step * $i
+      )
+    );
+  }
+  @return $map;
+}
+.test {
+  @unknown-scss-rule;
+  color: color.adjust(#000, $lightness, 10%);
+}
+$spacer: 3px !default;
+$spacer-steps: 30 !default;
+$spacers: generate-values-list($spacer, $spacer-steps)
